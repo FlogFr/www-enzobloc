@@ -34,8 +34,8 @@ Un mélange de deux ambiances, **avec uniquement des éléments originaux** :
 - Seules ressources externes autorisées : les polices Google Fonts `Press Start 2P`
   (titres, HUD) et `VT323` (texte des dialogues, plus lisible sur téléphone).
 - Tous les graphismes sont **dessinés au canvas en code** (pas d'images à charger).
-- Chemins **relatifs** uniquement (`js/...`, `css/...`) : le site vit dans un sous-dossier
-  `https://<compte>.github.io/<repo>/`.
+- Chemins **relatifs** uniquement (`js/...`, `css/...`) : le site doit marcher aussi bien sur
+  `https://enzobloc.fr/` que sur `https://flogfr.github.io/www-enzobloc/` ou en local.
 
 ## Mobile d'abord
 
@@ -85,4 +85,12 @@ Puis ouvrir `http://localhost:8000` en mode responsive mobile (375 × 812).
 
 ## Publier
 
-Settings du repo → Pages → *Deploy from a branch* → `main` / `(root)`.
+- En ligne sur **https://enzobloc.fr** (`www.enzobloc.fr` redirige vers `enzobloc.fr`).
+- Repo GitHub `FlogFr/www-enzobloc`, Pages en *Deploy from a branch* → `main` / `(root)`.
+  **Chaque push sur `main` met le site à jour** (1 à 2 minutes).
+- `CNAME` contient `enzobloc.fr` : ne pas le supprimer, sinon le domaine se détache.
+- `.nojekyll` désactive Jekyll : les fichiers sont servis tels quels, sans transformation.
+- DNS chez OVH : 4 enregistrements `A` (185.199.108–111.153) et 4 `AAAA`
+  (2606:50c0:8000–8003::153) sur `enzobloc.fr`, `CNAME www → flogfr.github.io.`
+- HTTPS forcé, certificat géré automatiquement par GitHub.
+- Ce fichier est public sur le site (`/CLAUDE.md`) : n'y mettre aucune information privée.
