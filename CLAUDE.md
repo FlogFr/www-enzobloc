@@ -4,6 +4,24 @@ Site web statique hébergé sur **GitHub Pages**, créé pour **Enzo**.
 C'est un jeu vidéo dans le navigateur : un petit monde à explorer, des bornes d'arcade
 cassées à réparer en gagnant des mini-jeux, et une histoire à suivre nuit après nuit.
 
+## Documentation (lire avant de modifier)
+
+| Besoin | Fichier |
+|---|---|
+| Comprendre un module, le flux des appuis, l'état, le contrat des mini-jeux | [docs/architecture.md](docs/architecture.md) |
+| Histoire, flags de progression, plan de la carte, coordonnées, où sont les textes | [docs/histoire-et-carte.md](docs/histoire-et-carte.md) |
+| Faire un changement courant, tester (bots, raccourcis console), publier | [docs/recettes.md](docs/recettes.md) |
+| Présentation du jeu pour les humains | [README.md](README.md) |
+
+Méthode de travail :
+
+1. Trouver la recette qui correspond dans `docs/recettes.md` et suivre **tous** ses points.
+2. Modifier, puis `node --check` sur les fichiers JS touchés.
+3. Tester en 375 × 812 (`preview_start` nom `fabrique`). Si le panneau est masqué, appliquer
+   d'abord le correctif `requestAnimationFrame` de la section « Tester ».
+4. Mettre à jour la doc concernée (carte, flags, structure) **dans le même changement**.
+5. Ne commiter et pousser que sur demande : chaque push sur `main` met le site en ligne.
+
 ## Pour qui
 
 - Enzo, un enfant fan de **Minecraft** et de **FNaF Help Wanted 2**.
@@ -58,7 +76,11 @@ js/sprites.js     Textures des tuiles et personnages, dessinées en pixels par l
 js/world.js       Carte en tuiles, déplacement, lumière par tuile, bornes, PNJ, portes
 js/snake.js       Mini-jeu 1 : « Le Câble Serpent » (snake)
 js/tetris.js      Mini-jeu 2 : « Le Mur de Blocs » (tetris)
-js/main.js        Démarrage, écran titre (toujours chargé en dernier)
+js/main.js        Démarrage, écran titre, prologue, menu pause (toujours chargé en dernier)
+docs/             Documentation détaillée (voir le tableau en haut)
+README.md         Présentation du jeu et des commandes
+CNAME, .nojekyll  Configuration GitHub Pages (ne pas supprimer)
+.claude/launch.json  Serveur local « fabrique » pour l'aperçu dans Claude Code (port 8000)
 ```
 
 ## Ajouter un mini-jeu
