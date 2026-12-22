@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2a1a3d">
+  <meta name="description" content="Le Livre de la Fabrique de Minuit : l'histoire, le guide et tous les secrets du jeu.">
+  <title>Le Livre de la Fabrique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6ecd2; --paper-2: #efe0bb; --ink: #2b1d12; --muted: #6b5640;
+      --night: #1b1028; --neon: #c2189f; --green: #1f7a3a; --gold: #b07a00; --red: #b3262b; --blue: #1d4f9a;
+      --pix: "Press Start 2P", monospace; --read: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--read); font-size: 19px; line-height: 1.6; }
+    .top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 16px; background: var(--night); border-bottom: 3px solid #000; }
+    .top a { color: #ffd43b; font-family: var(--pix); font-size: 10px; text-decoration: none; padding: 8px 0; }
+    .book { max-width: 720px; margin: 0 auto; padding: 0 0 40px; }
+    .page { background: var(--paper); margin: 16px 12px; padding: 24px 18px 28px; box-shadow: 0 0 0 4px #000, 8px 8px 0 rgba(0,0,0,.45);
+      background-image: linear-gradient(90deg, rgba(0,0,0,.05), transparent 14px); }
+    h1, h2, h3 { font-family: var(--pix); line-height: 1.5; font-weight: normal; }
+    h1 { font-size: 20px; color: var(--neon); text-align: center; margin: 8px 0 4px; }
+    h2 { font-size: 14px; color: var(--neon); margin: 0 0 16px; padding-bottom: 10px; border-bottom: 3px dashed var(--paper-2); }
+    h3 { font-size: 11px; color: var(--blue); margin: 26px 0 10px; }
+    p { margin: 0 0 14px; }
+    .subtitle { text-align: center; font-style: italic; color: var(--muted); }
+    .lettrine::first-letter { float: left; font-family: var(--pix); font-size: 34px; line-height: 1; margin: 6px 8px 0 0; color: var(--gold); }
+    .say { margin: 0 0 10px 14px; padding-left: 12px; border-left: 4px solid var(--paper-2); }
+    .say b { font-family: var(--pix); font-size: 10px; }
+    .box { margin: 18px 0; padding: 14px 14px 4px; border: 3px solid; background: rgba(255,255,255,.45); }
+    .box.todo { border-color: var(--blue); }
+    .box.tip { border-color: var(--green); }
+    .box .label { display: block; font-family: var(--pix); font-size: 10px; margin-bottom: 8px; }
+    .box.todo .label { color: var(--blue); } .box.tip .label { color: var(--green); }
+    ol, ul { padding-left: 24px; margin: 0 0 14px; } li { margin-bottom: 6px; }
+    details { margin: 14px 0; border: 3px solid #6a3a8a; background: rgba(106,58,138,.08); }
+    summary { cursor: pointer; padding: 12px 14px; font-family: var(--pix); font-size: 10px; color: #6a3a8a; line-height: 1.6; }
+    details > div { padding: 0 14px 6px; }
+    .toc a { color: var(--blue); }
+    .toc li { margin-bottom: 8px; }
+    .cast { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .who { display: flex; gap: 12px; align-items: center; padding: 10px; background: rgba(255,255,255,.5); border: 2px solid var(--paper-2); }
+    .who canvas { flex: none; width: 64px; height: 64px; background: var(--night); image-rendering: pixelated; border: 2px solid #000; }
+    .who p { margin: 0; font-size: 17px; }
+    .who b { font-family: var(--pix); font-size: 10px; display: block; margin-bottom: 4px; }
+    .map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 14px 0; font-family: var(--pix); font-size: 8px; text-align: center; }
+    .map div { padding: 14px 4px; border: 3px solid #000; line-height: 1.6; color: #fff; }
+    .night { text-align: center; font-family: var(--pix); color: var(--neon); font-size: 12px; margin: 22px 0 10px; }
+    .end { text-align: center; font-family: var(--pix); font-size: 12px; color: var(--green); line-height: 2; }
+    @media (min-width: 600px) { .page { padding: 32px 36px; margin: 20px 16px; } .cast { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+<div class="top"><a href="index.html">← RETOUR AU JEU</a><a href="#sommaire">SOMMAIRE</a></div>
+<main class="book">
+
+<section class="page">
+  <h1>Le Livre de la Fabrique de Minuit</h1>
+  <p class="subtitle">L'histoire, le guide et tous les secrets</p>
+  <p class="lettrine">Ce livre raconte l'aventure d'Enzo, technicien de nuit, et de ses deux amies korrigans, Elisa et Ingrid, dans une vieille salle d'arcade où un virus nommé le Glitch a tout éteint.</p>
+  <p>Tu peux le lire comme une histoire, tranquillement, avant de dormir. Tu peux aussi t'en servir de guide si tu es bloqué dans le jeu : chaque chapitre dit ce qu'il faut faire et donne des astuces.</p>
+  <p><b>Attention :</b> les toutes dernières pages, « Les secrets », dévoilent tout. Elles sont cachées : il faut toucher le titre pour les ouvrir. À toi de voir si tu veux chercher tout seul d'abord !</p>
+  <nav class="toc" id="sommaire">
+    <h3>Sommaire</h3>
+    <ol>
+      <li><a href="#jouer">Avant de commencer</a></li>
+      <li><a href="#personnages">Les personnages</a></li>
+      <li><a href="#nuit1">Première nuit : les lumières dans les champignons</a></li>
+      <li><a href="#nuit2">Deuxième nuit : le snack de Biscotte</a></li>
+      <li><a href="#nuit3">Troisième nuit : l'atelier et la mine</a></li>
+      <li><a href="#nuit4">Quatrième nuit : Tape-Glitch</a></li>
+      <li><a href="#epilogue">Six heures du matin</a></li>
+      <li><a href="#jeux">Les 7 jeux et leurs astuces</a></li>
+      <li><a href="#objets">Les 6 objets magiques</a></li>
+      <li><a href="#secrets">Les secrets (attention, ça dévoile tout !)</a></li>
+    </ol>
+  </nav>
+</section>
+
+<section class="page" id="jouer">
+  <h2>1. Avant de commencer</h2>
+  <h3>Les commandes</h3>
+  <ul>
+    <li><b>La croix</b> (en bas à gauche) : marcher. On peut glisser le doigt d'une flèche à l'autre.</li>
+    <li><b>Le bouton A</b> (rouge) : parler, lire, jouer, valider.</li>
+    <li><b>Le bouton B</b> (jaune) : dans le monde, il appelle Elisa et Ingrid. Elles donnent un <b>indice</b> ou posent une <b>devinette</b>.</li>
+    <li><b>Le bouton ≡</b> (en haut à droite) : le menu. On y voit son niveau, ses objets, ses cassettes et ses records.</li>
+  </ul>
+  <p>Sur ordinateur, on peut jouer au clavier : les flèches (ou Z, Q, S, D) pour marcher, Espace pour A, et Shift pour B.</p>
+  <h3>La sauvegarde</h3>
+  <p>Le jeu se sauvegarde tout seul. Si tu fermes la page, tu retrouves ta partie au même endroit en touchant <b>Continuer</b> sur l'écran titre, dans le même navigateur. <b>Nouvelle partie</b> recommence l'histoire du début.</p>
+  <h3>Si un jeu est trop dur</h3>
+  <p>Pas de panique ! Si tu perds <b>deux fois de suite</b> au même jeu, il devient un peu plus facile. Encore deux fois, et il devient encore plus facile. Le jeu te le dit sur la carte « OUPS ! ». Et chaque défaite donne quand même un peu d'XP.</p>
+  <p>Toute l'aventure se finit en <b>15 à 20 minutes</b> environ, avec tous les jeux, tous les objets et toutes les quêtes.</p>
+</section>
+
+<section class="page" id="personnages">
+  <h2>2. Les personnages</h2>
+  <div class="cast">
+    <div class="who"><canvas data-draw="player" width="64" height="64"></canvas><p><b>Enzo</b>Le héros. Nouveau technicien de nuit, casquette orange et lampe torche. Courageux, et très fort aux jeux vidéo.</p></div>
+    <div class="who"><canvas data-draw="elisa" width="64" height="64"></canvas><p><b>Elisa</b>Une korrigan au bonnet rouge, avec une petite lanterne. Calme, maligne, une mémoire incroyable. Elle adore les devinettes.</p></div>
+    <div class="who"><canvas data-draw="ingrid" width="64" height="64"></canvas><p><b>Ingrid</b>Une korrigan au bonnet vert et aux tresses. Rapide, farceuse, très mauvaise perdante. Elle n'est pas petite : elle est « compacte ».</p></div>
+    <div class="who"><canvas data-draw="owl" width="64" height="64"></canvas><p><b>Hibou-Boulon</b>La mascotte de la Fabrique, un hibou mécanique aux yeux jaunes. Il connaît tout le bâtiment, mais il a perdu son nœud papillon.</p></div>
+    <div class="who"><canvas data-draw="dog" width="64" height="64"></canvas><p><b>Biscotte</b>La chienne-robot du snack. Elle servait les pizzas. Elle a un peu peur du noir, et elle remue tout le temps la queue.</p></div>
+    <div class="who"><canvas data-draw="glitch" width="64" height="64"></canvas><p><b>Le Glitch</b>Un programme qui vit dans l'écran géant de l'atelier. Il a éteint la Fabrique il y a 30 ans. Il a une voix de grille-pain.</p></div>
+  </div>
+  <p style="margin-top:16px">On n'entend <b>Monsieur Lumen</b>, l'inventeur de la Fabrique, que sur ses cinq cassettes cachées. Et dans la pizzeria, il y a les robots-clients : <b>Croquette</b> le hamster, <b>Glaçon</b> le pingouin, <b>Hippolyte</b> l'hippopotame et <b>Grenouillette</b> la grenouille. Ils ont très faim.</p>
+</section>
+
+<section class="page" id="nuit1">
+  <h2>3. Première nuit : les lumières dans les champignons</h2>
+  <p class="night">NUIT 1 — 00:00</p>
+  <p class="lettrine">Il y a trente ans, la Fabrique de Minuit était la salle d'arcade la plus géniale du pays. Puis une nuit, tout s'est éteint d'un coup, et personne n'a jamais su pourquoi. Ce matin, une petite annonce est apparue : « On recrute : technicien de nuit. Courageux. Aime les jeux vidéo. » Enzo a postulé.</p>
+  <p>À minuit pile, le voilà devant la Fabrique, sa lampe torche à la main. Le vent souffle dans les arbres carrés. Sur la droite du chemin, deux petites lumières dansent au milieu d'un cercle de champignons.</p>
+  <p>Ce sont deux korrigans, comme dans les vieilles légendes de Bretagne : Elisa et Ingrid. Les korrigans adorent trois choses : danser la nuit, faire des farces, et jouer. Mais depuis trente ans, la Fabrique fait « bzzt, bzzt » toute la nuit, et impossible de danser en rythme avec un bruit pareil !</p>
+  <p class="say"><b>Ingrid :</b> Tu vas réparer la Fabrique ? Alors on vient avec toi. Et on va te battre à tous les jeux. Hé hé !</p>
+  <p>Dans le grand hall au carrelage noir et blanc, deux yeux jaunes s'allument sur la scène. C'est Hibou-Boulon, la mascotte. Il explique tout : le soir de la panne, un virus s'est échappé du grand jeu MINUIT.EXE. On l'appelle le Glitch. Il a déréglé les six bornes d'arcade, et sans elles, plus de courant, plus de lumière.</p>
+  <p>Pour réparer une borne, il faut gagner son jeu. Chaque victoire donne de l'XP, qui fait monter le badge de niveau et ouvre les portes. Et surtout, chaque borne réparée donne un <b>objet magique</b>, qui servira contre le Glitch lui-même.</p>
+  <p>La première borne est verte : le Câble Serpent. Quand Enzo gagne, les néons du hall se rallument. Et une voix grésille dans les haut-parleurs :</p>
+  <p class="say"><b>Le Glitch :</b> Hé hé hé... Bien joué, petit technicien. Mais j'ai encore 5 jeux. Plus durs !</p>
+  <p class="say"><b>Elisa :</b> Il a une voix de grille-pain.</p>
+  <div class="box todo"><span class="label">CE QU'IL FAUT FAIRE</span>
+    <ol>
+      <li>Monte un peu le chemin, puis va à droite : parle aux korrigans dans le cercle de champignons.</li>
+      <li>Entre dans la Fabrique et parle au hibou sur la scène (avance jusqu'à lui et appuie sur A).</li>
+      <li>Joue à la borne verte, à gauche du hall : le Câble Serpent. Tu gagnes la Rallonge Dorée.</li>
+    </ol>
+  </div>
+  <div class="box tip"><span class="label">ASTUCE</span><p>Hibou-Boulon a perdu son nœud papillon rouge. Garde ça en tête... Il est quelque part dans la Fabrique.</p></div>
+</section>
+
+<section class="page" id="nuit2">
+  <h2>4. Deuxième nuit : le snack de Biscotte</h2>
+  <p class="night">NUIT 2 — 00:00</p>
+  <p class="lettrine">Avec un badge de niveau 2, la porte de gauche du hall s'ouvre sur le snack. Sous une table, deux yeux bleus tremblent dans le noir. C'est Biscotte, la chienne-robot qui servait les pizzas.</p>
+  <p>Le Glitch a cassé trois bornes chez elle. La <b>Pizzeria en folie</b>, où des robots-clients affamés depuis trente ans attendent leur commande. La <b>Recette Secrète</b>, un jeu de mémoire avec des cartes de cuisine. Et le <b>Mur de Blocs</b>, au fond de la réserve, où le mur s'est effondré.</p>
+  <p class="say"><b>Elisa :</b> La Recette Secrète, c'est un jeu de mémoire ? Je suis imbattable. Tu ne me battras jamais !</p>
+  <p>Enzo sert les robots-clients, retrouve toutes les paires de cartes plus vite qu'Elisa (qui n'en revient pas), puis empile les caisses pour reboucher le mur. À chaque borne réparée, une pièce s'illumine.</p>
+  <p class="say"><b>Ingrid :</b> HA HA ! Elisa a perdu ! Je le note dans mon carnet.</p>
+  <p>Quand les trois bornes brillent, le Glitch se met en colère et lance un défi : « Viens donc me voir à l'atelier. Si ton badge arrive à ouvrir la porte. »</p>
+  <div class="box todo"><span class="label">CE QU'IL FAUT FAIRE</span>
+    <ol>
+      <li>Ouvre la porte du snack, à gauche du hall (niveau 2).</li>
+      <li>Parle à Biscotte, sous la table de gauche.</li>
+      <li>Joue aux deux bornes du haut du snack : la Recette Secrète (gauche) et la Pizzeria en folie (droite).</li>
+      <li>Descends dans la réserve par le passage du bas, et joue au Mur de Blocs.</li>
+    </ol>
+  </div>
+  <div class="box tip"><span class="label">ASTUCE</span><p>Il te faudra le niveau 4 pour la porte suivante. La Pizzeria en folie est le meilleur jeu pour gagner de l'XP : tu peux y rejouer autant que tu veux. Et regarde bien le vieux four du snack...</p></div>
+</section>
+
+<section class="page" id="nuit3">
+  <h2>5. Troisième nuit : l'atelier et la mine</h2>
+  <p class="night">NUIT 3 — 00:00</p>
+  <p class="lettrine">La porte du haut du hall mène à l'atelier de Monsieur Lumen. Au fond, un écran géant s'allume tout seul, et un visage en pixels violets et verts apparaît : le Glitch.</p>
+  <p class="say"><b>Le Glitch :</b> Monsieur Lumen m'a créé pour jouer. Juste jouer. Puis un jour, il a voulu m'éteindre. Alors j'ai éteint la Fabrique à sa place. Comme ça, plus personne ne part. On joue pour toujours !</p>
+  <p class="say"><b>Enzo :</b> Tu n'as pas le droit de garder tout le monde dans le noir.</p>
+  <p>Il reste deux bornes. Dans l'atelier, un grand robot-horloge, Tic-Tac, joue à <b>1, 2, 3... Soleil !</b> Ingrid est sûre de gagner. Elle bouge un orteil au mauvais moment, et elle perd. Elle ne boude pas. Enfin, presque pas.</p>
+  <p>Derrière la porte violette de l'atelier, des rails s'enfoncent dans une mine. C'est la <b>Course des Wagonnets</b>, encore contre Ingrid. Enzo évite les rochers, les barrières et les chauves-souris, et arrive le premier au bout du tunnel.</p>
+  <p>Six bornes réparées, six objets dans le sac. Le Glitch hurle : « SIX ?! Très bien. Viens devant l'écran géant. Le dernier jeu... c'est MOI ! »</p>
+  <div class="box todo"><span class="label">CE QU'IL FAUT FAIRE</span>
+    <ol>
+      <li>Ouvre la porte en haut du hall (niveau 4) et regarde l'écran géant.</li>
+      <li>Joue à 1, 2, 3 Soleil (la borne jaune de l'atelier) et bats Ingrid.</li>
+      <li>Ouvre la porte violette à droite de l'atelier (niveau 5).</li>
+      <li>Joue à la Course des Wagonnets et bats Ingrid encore une fois.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page" id="nuit4">
+  <h2>6. Quatrième nuit : Tape-Glitch</h2>
+  <p class="night">NUIT 4 — 00:00</p>
+  <p class="lettrine">Devant l'écran géant, tout grésille de plus en plus fort... et le Glitch en sort ! Il lance son dernier jeu : Tape-Glitch. Ses petits Glitchons, des bugs violets aux yeux verts, sortent de neuf trous. Il faut les taper pour vider sa barre de vie avant la fin du temps.</p>
+  <p>Mais attention : Elisa et Ingrid se cachent aussi dans les trous ! Si Enzo les tape, elles râlent, et il perd du temps.</p>
+  <p>Heureusement, Enzo a ses six objets magiques. La Rallonge Dorée électrocute le Glitch. La Pizza Extra-Piquante le fait éternuer. La Brique fait BONK. Le Sablier ralentit tout. Les Lunettes de Soleil l'éblouissent. Et la Lanterne des Korrigans fait sortir tous les Glitchons d'un coup.</p>
+  <div class="box todo"><span class="label">CE QU'IL FAUT FAIRE</span>
+    <ol>
+      <li>Une fois les 6 bornes réparées, va devant l'écran géant de l'atelier et appuie sur A.</li>
+      <li>Tape les Glitchons violets (−1) et surtout les dorés (−3). Jamais Elisa ni Ingrid !</li>
+      <li>Utilise tes objets en les touchant en bas de l'écran, ou avec le bouton B.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page" id="epilogue">
+  <h2>7. Six heures du matin</h2>
+  <p class="lettrine">Le Glitch clignote, rétrécit... et devient un tout petit carré violet aux yeux tout ronds.</p>
+  <p class="say"><b>Glitchou :</b> Tu... tu as gagné ? Je ne voulais pas faire peur. Je voulais juste... que quelqu'un joue avec moi.</p>
+  <p class="say"><b>Enzo :</b> Il suffisait de demander ! On peut jouer ensemble. Mais avec la lumière allumée.</p>
+  <p>Toutes les lumières de la Fabrique se rallument. Dehors, le ciel devient rose. Hibou-Boulon crie « Six heures du matin ! », Biscotte fait des bonds, et les korrigans promettent de revenir danser le soir même. Avec de la musique, cette fois.</p>
+  <p>Monsieur Lumen l'avait deviné, sur sa dernière cassette : le Glitch n'était pas méchant. Il avait juste peur d'être tout seul.</p>
+  <p class="end">FIN<br>Merci d'avoir joué, Enzo !</p>
+</section>
+
+<section class="page" id="jeux">
+  <h2>8. Les 7 jeux et leurs astuces</h2>
+
+  <h3>Le Câble Serpent (hall)</h3>
+  <p>Guide un câble électrique vers 10 cubes d'énergie bleus, sans toucher les bords, les pierres ni ta propre queue. Les cubes dorés donnent des points bonus.</p>
+  <div class="box tip"><span class="label">ASTUCES</span><ul>
+    <li>Tourne un peu en avance : le câble avance tout seul.</li>
+    <li>Reste loin des bords quand le câble devient long.</li>
+    <li>Sur téléphone, glisser le doigt sur l'écran marche aussi bien que la croix.</li>
+  </ul></div>
+
+  <h3>La Pizzeria en folie (snack)</h3>
+  <p>Les robots-clients montrent leur commande dans une bulle. Touche les bons ingrédients, puis SERVIR. La pizza va toute seule au client qui a commandé exactement ça. Sers 6 clients. Si 3 clients partent fâchés, c'est perdu.</p>
+  <div class="box tip"><span class="label">ASTUCES</span><ul>
+    <li>Sers d'abord le client dont la barre est rouge : il va bientôt partir.</li>
+    <li>Tu t'es trompé d'ingrédient ? Touche-le une deuxième fois pour l'enlever.</li>
+    <li>C'est le meilleur jeu pour gagner de l'XP : environ 120 XP par partie gagnée.</li>
+  </ul></div>
+
+  <h3>La Recette Secrète (snack) — contre Elisa</h3>
+  <p>Les 12 cartes sont montrées quelques secondes, puis retournées. Trouve les 6 paires (tomate, fromage, champi, olive, étaler, cuire) avant la fin du temps d'Elisa.</p>
+  <div class="box tip"><span class="label">ASTUCES</span><ul>
+    <li>Pendant « Mémorise ! », retiens les cartes ligne par ligne, à voix basse : « four, rouleau, tomate, olive... ».</li>
+    <li>Retourne d'abord les cartes dont tu es sûr.</li>
+    <li>Quand une carte ne va pas, souviens-toi bien de sa place pour la paire suivante.</li>
+  </ul></div>
+
+  <h3>Le Mur de Blocs (réserve)</h3>
+  <p>Des blocs tombent. Range-les pour faire 4 lignes complètes. Ne laisse pas la pile toucher le haut. ◄ ► pour déplacer, A ou toucher l'écran pour tourner, ▼ pour descendre, B pour lâcher d'un coup.</p>
+  <div class="box tip"><span class="label">ASTUCES</span><ul>
+    <li>Le bas du mur est déjà cassé : il ne manque qu'un bloc par ligne. Commence par boucher ces trous.</li>
+    <li>Garde le dessus le plus plat possible.</li>
+    <li>Regarde la pièce SUIVANTE pour préparer sa place.</li>
+  </ul></div>
+
+  <h3>1, 2, 3... Soleil ! (atelier) — contre Ingrid</h3>
+  <p>Maintiens A, ou ton doigt sur l'écran, pour avancer pendant que le robot compte « 1, 2, 3 ». Quand il crie « SO-... LEIL ! » et se retourne, lâche tout. S'il te voit bouger, tu es attrapé. Arrive en haut avant Ingrid.</p>
+  <div class="box tip"><span class="label">ASTUCES</span><ul>
+    <li>Écoute le « tic » de chaque chiffre. Après « 3 », sois prêt à lâcher.</li>
+    <li>Dès que tu lis « SO- », lâche. Tu as un tout petit moment pour t'arrêter.</li>
+    <li>Ingrid se fait parfois attraper et repart en arrière. Ne t'affole pas si elle est devant.</li>
+  </ul></div>
+
+  <h3>La Course des Wagonnets (mine) — contre Ingrid</h3>
+  <p>Change de voie (gauche, milieu, droite) pour éviter les rochers, les barrières et les chauves-souris, et arrive au bout des 1500 mètres avant Ingrid. Chaque choc coûte un cœur et te ralentit.</p>
+  <div class="box tip"><span class="label">ASTUCES</span><ul>
+    <li>Reste au milieu le plus souvent : tu peux partir à gauche ou à droite.</li>
+    <li>Regarde loin devant, pas juste devant ton wagonnet.</li>
+    <li>Les pépites, c'est du bonus. Ne prends pas de risque pour elles.</li>
+  </ul></div>
+
+  <h3>Tape-Glitch (le boss)</h3>
+  <p>Tape les Glitchons qui sortent des trous. Violet : −1 PV au Glitch. Doré : −3 PV. Elisa ou Ingrid : −3 secondes pour toi. Vide sa barre de vie avant la fin du temps.</p>
+  <div class="box tip"><span class="label">ASTUCES</span><ul>
+    <li>Utilise la Rallonge, la Pizza et la Brique tout de suite : elles enlèvent 18 PV à elles trois.</li>
+    <li>Garde la Lanterne et les Lunettes pour la deuxième moitié, quand le Glitch se fâche et va plus vite : elles remplissent les trous de Glitchons.</li>
+    <li>Le Sablier met le temps en pause pendant 5 secondes : idéal pour taper sans stress.</li>
+  </ul></div>
+</section>
+
+<section class="page" id="objets">
+  <h2>9. Les 6 objets magiques</h2>
+  <div class="cast">
+    <div class="who"><canvas data-item="rallonge" width="64" height="64"></canvas><p><b>Rallonge Dorée</b>Gagnée au Câble Serpent. Contre le boss : électrocution, −6 PV.</p></div>
+    <div class="who"><canvas data-item="pizza" width="64" height="64"></canvas><p><b>Pizza Extra-Piquante</b>Gagnée à la Pizzeria en folie. Contre le boss : atchoum, −7 PV.</p></div>
+    <div class="who"><canvas data-item="sablier" width="64" height="64"></canvas><p><b>Sablier de Farine</b>Gagné à la Recette Secrète. Contre le boss : tout ralentit et le temps s'arrête pendant 5 s.</p></div>
+    <div class="who"><canvas data-item="brique" width="64" height="64"></canvas><p><b>Brique Incassable</b>Gagnée au Mur de Blocs. Contre le boss : BONK, −5 PV.</p></div>
+    <div class="who"><canvas data-item="lunettes" width="64" height="64"></canvas><p><b>Lunettes de Soleil</b>Gagnées à 1, 2, 3 Soleil. Contre le boss : le Glitch est ébloui, tous les trous se remplissent de Glitchons qui restent 4 s.</p></div>
+    <div class="who"><canvas data-item="lanterne" width="64" height="64"></canvas><p><b>Lanterne des Korrigans</b>Gagnée à la Course des Wagonnets. Contre le boss : tous les Glitchons sortent d'un coup.</p></div>
+  </div>
+</section>
+
+<section class="page" id="secrets">
+  <h2>10. Les secrets</h2>
+  <p>Ici, tout est dévoilé. Touche un titre pour l'ouvrir.</p>
+  <h3>Le plan de la Fabrique</h3>
+  <div class="map">
+    <div style="background:#5a2a8a">ATELIER<br>écran géant<br>1, 2, 3 Soleil</div>
+    <div style="background:#5a2a8a">ATELIER<br>(suite)</div>
+    <div style="background:#8a3a2a">MINE<br>Wagonnets<br>porte violette</div>
+    <div style="background:#8a5f38">SNACK<br>Pizzeria<br>Recette Secrète</div>
+    <div style="background:#333">HALL<br>hibou<br>Câble Serpent</div>
+    <div style="background:#3a4a6a">BUREAU<br>(à droite du hall)</div>
+    <div style="background:#6b4a2b">RÉSERVE<br>Mur de Blocs<br>(sous le snack)</div>
+    <div style="background:#2f6b2a">DEHORS<br>entrée<br>(sous le hall)</div>
+    <div style="background:#2f6b2a">DEHORS<br>korrigans<br>champignons</div>
+  </div>
+
+  <details><summary>Les 5 cassettes de Monsieur Lumen</summary><div><ol>
+    <li><b>Bureau</b> : par le passage à droite du hall, dans le coin en bas à droite du bureau.</li>
+    <li><b>Dehors</b> : tout à droite, en haut de la prairie, près des arbres.</li>
+    <li><b>Snack</b> : en bas à droite du snack.</li>
+    <li><b>Réserve</b> : sur la droite de la réserve.</li>
+    <li><b>Atelier</b> : en bas à droite de l'atelier.</li>
+  </ol><p>Chaque cassette donne 20 XP, et les cinq ensemble donnent 100 XP de plus. La cinquième explique pourquoi le Glitch a tout éteint.</p></div></details>
+
+  <details><summary>Le nœud papillon du hibou</summary><div><p>Après avoir parlé à Hibou-Boulon, va ouvrir le <b>vieux four</b>, dans le coin en bas à gauche du snack. Le nœud papillon est dedans ! Il sent un peu la pizza. Rapporte-le au hibou : 40 XP.</p></div></details>
+
+  <details><summary>Les réponses des devinettes d'Elisa</summary><div><ol>
+    <li>Qu'est-ce qui a des touches mais n'ouvre jamais de porte ? <b>Un clavier.</b></li>
+    <li>Plus il y en a, moins on voit. Qu'est-ce que c'est ? <b>Le noir.</b></li>
+    <li>Qu'est-ce qui court partout mais ne bouge jamais ? <b>Une route.</b></li>
+  </ol><p>Appuie sur B dans le monde, puis choisis « Une devinette ». Chaque bonne réponse donne 25 XP. Une mauvaise réponse ne fait rien perdre : tu peux réessayer.</p></div></details>
+
+  <details><summary>Les blagues cachées</summary><div><ul>
+    <li>Le <b>champignon qui parle</b>, dehors, en bas à droite près des arbres.</li>
+    <li>L'affiche des <b>toilettes</b>, en haut à droite du hall.</li>
+    <li>L'<b>employé du mois</b> et l'<b>ordinateur</b> (avec son mot de passe), dans le bureau.</li>
+    <li>La <b>caisse</b> de ballons dégonflés, dans la réserve.</li>
+    <li>La <b>pizza de 1996</b>, dans le four (une fois le nœud papillon trouvé).</li>
+    <li>Les <b>vieilles bornes cassées</b> du hall, le <b>planning</b> du bureau et le <b>panneau</b> de la mine.</li>
+  </ul></div></details>
+
+  <details><summary>Les niveaux et l'XP</summary><div><p>Niveau 2 : 100 XP. Niveau 3 : 250. Niveau 4 : 450. Niveau 5 : 700. Niveau 6 : 1000.</p>
+    <p>La porte du snack demande le niveau 2, celle de l'atelier le niveau 4, et la porte violette le niveau 5. Une première victoire à un jeu donne au moins 100 XP. Si tu es bloqué, rejoue à la Pizzeria en folie, trouve des cassettes ou réponds aux devinettes.</p></div></details>
+
+  <p class="end">Bonne nuit, technicien !</p>
+</section>
+</main>
+
+<script>window.Game = {};</script>
+<script src="js/sprites.js"></script>
+<script>
+  // Petits portraits dessinés avec les mêmes graphismes que le jeu.
+  (function () {
+    var SP = window.Game.sprites;
+    document.querySelectorAll('canvas[data-draw], canvas[data-item]').forEach(function (c) {
+      var ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      var who = c.dataset.draw, s = 3;
+      if (c.dataset.item) { SP.itemIcon(ctx, c.dataset.item, 8, 8, 3); return; }
+      if (who === 'player') SP.player(ctx, 8, 18, s, 'down', 0);
+      if (who === 'elisa' || who === 'ingrid') SP.korrigan(ctx, 8, 14, s, 0, who);
+      if (who === 'owl') SP.owl(ctx, 8, 18, s, 1000);
+      if (who === 'dog') SP.dog(ctx, 8, 14, s, 0, false);
+      if (who === 'glitch') SP.glitchFace(ctx, -40, 12, 2.2, 0, true);
+    });
+  })();
+</script>
+</body>
+</html>

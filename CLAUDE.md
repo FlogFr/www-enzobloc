@@ -1,8 +1,9 @@
 # CLAUDE.md — La Fabrique de Minuit
 
 Site web statique hébergé sur **GitHub Pages**, créé pour **Enzo**.
-C'est un jeu vidéo dans le navigateur : un petit monde à explorer, des bornes d'arcade
-cassées à réparer en gagnant des mini-jeux, et une histoire à suivre nuit après nuit.
+C'est un jeu vidéo dans le navigateur : un petit monde à explorer avec deux korrigans,
+7 mini-jeux (6 bornes d'arcade + un boss final), des objets, des quêtes secondaires,
+et une histoire en 4 nuits. On doit pouvoir **tout finir en 20 minutes maximum**.
 
 ## Documentation (lire avant de modifier)
 
@@ -11,6 +12,7 @@ cassées à réparer en gagnant des mini-jeux, et une histoire à suivre nuit ap
 | Comprendre un module, le flux des appuis, l'état, le contrat des mini-jeux | [docs/architecture.md](docs/architecture.md) |
 | Histoire, flags de progression, plan de la carte, coordonnées, où sont les textes | [docs/histoire-et-carte.md](docs/histoire-et-carte.md) |
 | Faire un changement courant, tester (bots, raccourcis console), publier | [docs/recettes.md](docs/recettes.md) |
+| L'histoire racontée à Enzo + le guide et les solutions (page du site) | [livre.html](livre.html) |
 | Présentation du jeu pour les humains | [README.md](README.md) |
 
 Méthode de travail :
@@ -19,7 +21,9 @@ Méthode de travail :
 2. Modifier, puis `node --check` sur les fichiers JS touchés.
 3. Tester en 375 × 812 (`preview_start` nom `fabrique`). Si le panneau est masqué, appliquer
    d'abord le correctif `requestAnimationFrame` de la section « Tester ».
-4. Mettre à jour la doc concernée (carte, flags, structure) **dans le même changement**.
+4. **À chaque demande, mettre à jour la documentation dans le même changement** :
+   `docs/` (architecture, histoire et carte, recettes), `CLAUDE.md`, `README.md` si besoin,
+   **et `livre.html`** dès que l'histoire, un jeu, un objet, une quête ou une solution change.
 5. Ne commiter et pousser que sur demande : chaque push sur `main` met le site en ligne.
 
 ## Pour qui
@@ -27,8 +31,10 @@ Méthode de travail :
 - Enzo, un enfant fan de **Minecraft** et de **FNaF Help Wanted 2**.
 - Il joue surtout sur **téléphone portable**, dans le navigateur.
 - Tout le texte du jeu est en **français**, avec des phrases courtes et simples.
-- Ton : mystérieux et un peu frissonnant, **jamais gore, jamais vraiment effrayant**.
-  Pas de jump-scare brutal, pas de sang. Les "méchants" sont des robots buggés qu'on répare.
+- Ton : **mignon, drôle et un peu mystérieux**, jamais gore, jamais vraiment effrayant.
+  Pas de jump-scare brutal, pas de sang. Les « méchants » sont des robots buggés qu'on répare,
+  et le Glitch finit par devenir un ami. Les défaites sont des cartes rigolotes.
+- L'histoire doit rester cohérente : la vérifier dans `docs/histoire-et-carte.md` avant d'ajouter.
 
 ## Direction artistique
 
@@ -40,8 +46,10 @@ Un mélange de deux ambiances, **avec uniquement des éléments originaux** :
   bornes qui grésillent, robots-mascottes animés, écrans de "maintenance".
 - **Interdit** : noms, personnages, logos, musiques ou textures des jeux d'origine
   (pas de Steve, Creeper, Freddy, Foxy, etc.). On s'en inspire, on ne copie pas.
-- Les personnages du jeu sont originaux : **Hibou-Boulon** (le hibou mécanique guide),
-  **Biscotte** (la chienne-robot du snack), **le Glitch** (le virus qui a tout déréglé).
+  Exemple : le boss « tape-creeper » demandé est devenu **Tape-Glitch** avec des **Glitchons**.
+- Les personnages du jeu sont originaux : **Elisa** et **Ingrid** (deux korrigans bretonnes
+  qui suivent Enzo et le défient à certains jeux), **Hibou-Boulon** (le hibou mécanique guide),
+  **Biscotte** (la chienne-robot du snack), **le Glitch** / **Glitchou** (le virus qui a tout déréglé).
 
 ## Règles techniques
 
@@ -74,26 +82,34 @@ js/input.js       Clavier + croix tactile + bouton A, unifiés
 js/story.js       Tous les textes de l'histoire (chapitres, dialogues, cassettes)
 js/sprites.js     Textures des tuiles et personnages, dessinées en pixels par le code
 js/world.js       Carte en tuiles, déplacement, lumière par tuile, bornes, PNJ, portes
-js/snake.js       Mini-jeu 1 : « Le Câble Serpent » (snake)
-js/tetris.js      Mini-jeu 2 : « Le Mur de Blocs » (tetris)
+js/snake.js       Mini-jeu : « Le Câble Serpent » (snake)
+js/tetris.js      Mini-jeu : « Le Mur de Blocs » (blocs qui tombent)
+js/pizzeria.js    Mini-jeu : « La Pizzeria en folie » (commandes de robots-clients, idéal pour l'XP)
+js/memoire.js     Mini-jeu : « La Recette Secrète » (paires de cartes contre le temps d'Elisa)
+js/soleil.js      Mini-jeu : « 1, 2, 3... Soleil ! » (course contre Ingrid)
+js/wagonnet.js    Mini-jeu : « La Course des Wagonnets » (3 voies, contre Ingrid)
+js/boss.js        Boss final : « Tape-Glitch » (tape-taupe + les 6 objets)
 js/main.js        Démarrage, écran titre, prologue, menu pause (toujours chargé en dernier)
+livre.html        « Le Livre de la Fabrique » : l'histoire, le guide et les solutions pour Enzo
 docs/             Documentation détaillée (voir le tableau en haut)
 README.md         Présentation du jeu et des commandes
 CNAME, .nojekyll  Configuration GitHub Pages (ne pas supprimer)
 .claude/launch.json  Serveur local « fabrique » pour l'aperçu dans Claude Code (port 8000)
 ```
 
-## Ajouter un mini-jeu
+## Règles de jeu à respecter
 
-1. Créer `js/<nom>.js` qui enregistre `Game.minigames.<id> = { title, goal, start(api), stop(), xp(result), summary(result) }`.
-   `api` fournit `canvas`, `setHud(texte)` et `end({ won, score, ... })` à appeler en fin de partie.
-2. L'ajouter dans `index.html` avant `js/main.js` (toujours le dernier script).
-3. Placer une borne dans `js/world.js` (liste `ENTITIES`, type `machine`) avec l'id du mini-jeu.
-4. Écrire ses dialogues d'intro et de première victoire dans `js/story.js`.
+- Chaque mini-jeu donne **un objet** à la première victoire (utilisé contre le boss).
+- **Difficulté adaptative** : après 2 défaites de suite au même jeu, il devient plus facile
+  (`api.assist`). Tout nouveau mini-jeu doit l'utiliser.
+- Chaque défaite affiche une **mort rigolote** (`S.deaths[id]`) et un bouton « Réessayer ».
+- Ajouter un mini-jeu : suivre la recette de [docs/recettes.md](docs/recettes.md#ajouter-un-mini-jeu)
+  (il y a une dizaine d'endroits à toucher).
 
 ## Sauvegarde
 
-- Progression dans `localStorage` sous la clé `fabrique-minuit-save`.
+- Progression dans `localStorage` sous la clé `fabrique-minuit-save`. « Continuer » reprend la
+  partie au même endroit dans le même navigateur ; « Nouvelle partie » repart de zéro.
 - Toujours entourer les accès `localStorage` de `try/catch` : le jeu doit marcher même
   si le stockage est bloqué (navigation privée).
 

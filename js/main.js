@@ -42,8 +42,16 @@
     });
   }
 
+  // Bouton Continuer + résumé de la partie enregistrée dans ce navigateur.
   function refreshTitle() {
-    $('btn-continue').classList.toggle('hidden', !G.hasSave());
+    const has = G.hasSave();
+    $('btn-continue').classList.toggle('hidden', !has);
+    $('save-info').classList.toggle('hidden', !has);
+    if (!has) return;
+    G.load();
+    const st = G.state;
+    $('save-info').textContent = (G.flag('bossWin') ? 'Fabrique sauvée !' : 'Nuit ' + st.night)
+      + ' · Niveau ' + G.level() + ' · ' + G.fixedCount() + '/6 bornes · ' + Math.floor(st.playTime / 60) + ' min';
   }
 
   // ---------- Prologue ----------
@@ -87,19 +95,24 @@
     if (G.dialogOpen() || G.cardOpen()) return;
     const st = G.state;
     const row = (k, v) => '<div class="stat"><span>' + k + '</span><span>' + v + '</span></div>';
-    const fixed = ['snake', 'tetris'].filter((id) => st.wins[id]).length;
-    const body = row('Niveau', G.level())
-      + row('XP totale', st.xp)
-      + row('Bornes réparées', fixed + ' / 2')
+    const riddles = G.STORY.riddles.filter((_, i) => G.flag('riddle' + i)).length;
+    const records = ['snake', 'pizzeria', 'memoire', 'tetris', 'soleil', 'wagonnet']
+      .filter((id) => st.best[id]).map((id) => row(G.minigames[id].title, st.best[id])).join('');
+    const body = row('Niveau', G.level() + ' (' + st.xp + ' XP)')
+      + row('Temps de jeu', G.formatTime(st.playTime))
+      + row('Bornes réparées', G.fixedCount() + ' / 6')
+      + row('Objets', st.items.length ? st.items.map((id) => G.ITEMS[id].name).join(', ') : 'aucun')
       + row('Cassettes', st.cassettes.length + ' / ' + G.STORY.cassetteCount)
-      + row('Record Câble Serpent', st.best.snake || 0)
-      + row('Record Mur de Blocs', st.best.tetris || 0);
+      + row('Nœud papillon', G.flag('bowReturned') ? 'rendu' : G.flag('bow') ? 'trouvé' : '?')
+      + row('Devinettes', riddles + ' / 3')
+      + (records ? '\n<b>Records</b>' + records : '');
     const choice = await G.card({
       title: 'PAUSE',
       body,
       buttons: [
         { label: 'Reprendre', cls: 'primary', value: 'resume' },
         { label: 'Son : ' + (st.muted ? 'NON' : 'OUI'), value: 'sound' },
+        { label: 'Le Livre de la Fabrique', value: 'book' },
         { label: 'Écran titre', value: 'title' },
         { label: 'Effacer la partie', cls: 'danger', value: 'erase' },
       ],
@@ -108,6 +121,10 @@
       st.muted = !st.muted;
       G.save();
       return openMenu();
+    }
+    if (choice === 'book') {
+      G.save();
+      window.location.href = 'livre.html';
     }
     if (choice === 'title') {
       G.save();

@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
 
-  const COLS = 10, ROWS = 18, GOAL = 5;
+  const COLS = 10, ROWS = 18;
   const SHAPES = {
     I: [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]],
     O: [[1, 1], [1, 1]],
@@ -65,6 +65,7 @@
       board: Array.from({ length: ROWS }, () => Array(COLS).fill(null)),
       bag: [], piece: null, next: null,
       score: 0, lines: 0,
+      goal: 4 - api.assist,                 // 4 lignes, puis 3, puis 2 si le joueur galère
       phase: 'ready', phaseT: 0,
       grav: 0, das: null, clearing: null, parts: [],
     };
@@ -79,7 +80,7 @@
   }
 
   function hud() {
-    api.setHud('LIGNES ' + st.lines + '/' + GOAL + '<br>SCORE ' + st.score);
+    api.setHud('LIGNES ' + st.lines + '/' + st.goal + '<br>SCORE ' + st.score);
   }
 
   function collide(m, px, py) {
@@ -172,7 +173,7 @@
     st.score += POINTS[rows.length];
     st.clearing = null;
     hud();
-    if (st.lines >= GOAL) { st.phase = 'won'; st.phaseT = 0; return; }
+    if (st.lines >= st.goal) { st.phase = 'won'; st.phaseT = 0; return; }
     spawn();
   }
 
@@ -211,7 +212,7 @@
             while (st.das.rep > 0.055) { st.das.rep -= 0.055; move(st.das.dir === 'left' ? -1 : 1); }
           }
         } else st.das = null;
-        const interval = G.input.isHeld('down') ? 45 : Math.max(140, 750 - st.lines * 60);
+        const interval = G.input.isHeld('down') ? 45 : Math.max(140, 750 + api.assist * 200 - st.lines * 60);
         st.grav += dt * 1000;
         if (st.grav >= interval) {
           st.grav = 0;
@@ -225,7 +226,7 @@
     st.parts = st.parts.filter((p) => p.life > 0);
     render(now);
     if ((st.phase === 'dead' || st.phase === 'won') && st.phaseT > 1.3) {
-      api.end({ won: st.phase === 'won', score: st.score, lines: st.lines });
+      api.end({ won: st.phase === 'won', score: st.score, lines: st.lines, goal: st.goal });
     }
   }
 
@@ -305,13 +306,13 @@
     const ly = oy + small * 3 + 50;
     ctx.fillStyle = '#a99bc0';
     ctx.fillText('MUR', sx, ly);
-    for (let i = 0; i < GOAL; i++) {
-      const by = ly + 12 + (GOAL - 1 - i) * (small + 4);
+    for (let i = 0; i < st.goal; i++) {
+      const by = ly + 12 + (st.goal - 1 - i) * (small + 4);
       if (i < st.lines) ctx.drawImage(TEX.X, sx, by, small * 2, small);
       else { ctx.strokeStyle = '#3d2c55'; ctx.lineWidth = 2; ctx.strokeRect(sx + 1, by + 1, small * 2 - 2, small - 2); }
     }
     ctx.fillStyle = '#39ff88';
-    ctx.fillText(st.lines + '/' + GOAL, sx, ly + 24 + GOAL * (small + 4));
+    ctx.fillText(st.lines + '/' + st.goal, sx, ly + 24 + st.goal * (small + 4));
 
     let banner = null, color = '#fff';
     if (st.phase === 'ready') { banner = 'PRÊT ?'; color = '#ffd43b'; }
@@ -329,8 +330,9 @@
 
   G.minigames.tetris = {
     title: 'Le Mur de Blocs',
+    item: 'brique',
     goal: 'Des blocs tombent du plafond. Range-les pour <b style="color:#39ff88">compléter des lignes</b>.\n\n'
-      + '<b style="color:#39ff88">5 lignes = mur réparé !</b>\n\n'
+      + '<b style="color:#39ff88">4 lignes = mur réparé !</b>\n\n'
       + 'Ne laisse pas les blocs toucher le haut.\n\n'
       + '◄ ► déplacer · ▼ descendre\n'
       + '<b style="color:#ff6b6b">A</b> ou toucher l\'écran : tourner\n'
@@ -345,6 +347,6 @@
     stop() { cancelAnimationFrame(raf); },
     debug: () => st, // pour tester depuis la console
     xp: (r) => r.lines * 20 + Math.floor(r.score / 20),
-    summary: (r) => 'Lignes : ' + r.lines + ' / ' + GOAL + '\nScore : ' + r.score,
+    summary: (r) => 'Lignes : ' + r.lines + ' / ' + r.goal + '\nScore : ' + r.score,
   };
 })(window.Game);

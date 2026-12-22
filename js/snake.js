@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
 
-  const COLS = 13, ROWS = 15, GOAL = 10;
+  const COLS = 13, ROWS = 15;
   const ROCKS = [[3, 4], [9, 4], [6, 8]];
   const D = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   const OPPOSITE = { up: 'down', down: 'up', left: 'right', right: 'left' };
@@ -16,7 +16,8 @@
       dir: 'right', queue: [],
       food: null, gold: null,
       cubes: 0, golds: 0, score: 0,
-      interval: 220, acc: 0,
+      goal: 10 - api.assist * 2,           // 10, puis 8, puis 6 cubes si le joueur galère
+      interval: 220 + api.assist * 40, acc: 0,
       phase: 'ready', phaseT: 0,
       parts: [],
     };
@@ -37,7 +38,7 @@
   }
 
   function hud() {
-    api.setHud('CUBES ' + st.cubes + '/' + GOAL + '<br>SCORE ' + st.score);
+    api.setHud('CUBES ' + st.cubes + '/' + st.goal + '<br>SCORE ' + st.score);
   }
 
   function burst(x, y, color, n) {
@@ -65,7 +66,7 @@
       st.cubes += 1; st.score += 10;
       G.sfx('eat');
       burst(nx, ny, '#3ee6ff', 14);
-      if (st.cubes >= GOAL) { st.phase = 'won'; st.phaseT = 0; hud(); return; }
+      if (st.cubes >= st.goal) { st.phase = 'won'; st.phaseT = 0; hud(); return; }
       st.food = freeCell();
       st.interval = Math.max(120, st.interval - 9);
       if (st.cubes % 4 === 0) { const [gx, gy] = freeCell(); st.gold = { x: gx, y: gy, until: now + 6000 }; }
@@ -105,7 +106,7 @@
     st.parts = st.parts.filter((p) => p.life > 0);
     render(now);
     if ((st.phase === 'dead' || st.phase === 'won') && st.phaseT > 1.2) {
-      api.end({ won: st.phase === 'won', score: st.score, cubes: st.cubes, golds: st.golds });
+      api.end({ won: st.phase === 'won', score: st.score, cubes: st.cubes, golds: st.golds, goal: st.goal });
     }
   }
 
@@ -217,6 +218,7 @@
 
   G.minigames.snake = {
     title: 'Le Câble Serpent',
+    item: 'rallonge',
     goal: 'Guide le câble électrique vers les <b style="color:#3ee6ff">cubes d\'énergie</b>.\n\n'
       + '<b style="color:#39ff88">10 cubes = borne réparée !</b>\n\n'
       + 'Ne touche pas les bords, les pierres ni ta propre queue.\n'
@@ -232,6 +234,6 @@
     stop() { cancelAnimationFrame(raf); },
     debug: () => st, // pour tester depuis la console
     xp: (r) => r.cubes * 5 + r.golds * 5,
-    summary: (r) => 'Cubes d\'énergie : ' + r.cubes + ' / ' + GOAL + '\nCubes dorés : ' + r.golds + '\nScore : ' + r.score,
+    summary: (r) => 'Cubes d\'énergie : ' + r.cubes + ' / ' + r.goal + '\nCubes dorés : ' + r.golds + '\nScore : ' + r.score,
   };
 })(window.Game);

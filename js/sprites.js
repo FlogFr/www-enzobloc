@@ -87,6 +87,24 @@
       dot(x, '#5e3f22', 0, 0, T, 1); dot(x, '#5e3f22', 0, 5, T, 1); dot(x, '#5e3f22', 5, 0, 1, 6); dot(x, '#5e3f22', 10, 0, 1, 6);
       dot(x, '#9aa0a8', 2, 9, 6, 2); dot(x, '#6b4a2b', 8, 9, 4, 2); dot(x, '#c0c0c8', 11, 11, 2, 4);
     }),
+    mushroom: tile(59, (x, r) => {
+      noise(x, r, ['#4f9a3a', '#5aa843', '#468a33', '#62b04b']);
+      dot(x, '#efe6d2', 6, 8, 4, 6); dot(x, '#cfc4ad', 9, 8, 1, 6);
+      dot(x, '#d63c3c', 3, 4, 10, 4); dot(x, '#b52a2a', 3, 7, 10, 1); dot(x, '#e85a5a', 5, 3, 6, 1);
+      dot(x, '#fff', 5, 5, 1, 1); dot(x, '#fff', 9, 4, 2, 1); dot(x, '#fff', 11, 6, 1, 1);
+    }),
+    oven: tile(61, (x, r) => {
+      bricks(x, r, '#8c3b2a', '#a14a36', '#4a1e14');
+      dot(x, '#1a0d08', 3, 6, 10, 7); dot(x, '#1a0d08', 4, 5, 8, 1);
+      dot(x, '#ff8a00', 4, 10, 8, 3); dot(x, '#ffd43b', 6, 11, 4, 1);
+      dot(x, '#2e2e33', 0, 14, T, 2);
+    }),
+    rails: tile(67, (x, r) => {
+      noise(x, r, ['#4a3a2a', '#56432f', '#3f3124']);
+      for (let i = 1; i < T; i += 4) dot(x, '#6b4a2b', i, 2, 2, 12);
+      dot(x, '#9aa0a8', 0, 4, T, 1); dot(x, '#5e6268', 0, 5, T, 1);
+      dot(x, '#9aa0a8', 0, 10, T, 1); dot(x, '#5e6268', 0, 11, T, 1);
+    }),
     oldMachine: tile(53, (x, r) => {
       dot(x, '#1c1a22', 0, 0, T, T);
       dot(x, '#3a2050', 2, 0, 12, 16); dot(x, '#26143a', 12, 0, 2, 16);
@@ -197,7 +215,10 @@
   // Borne d'arcade. kind = 'snake' | 'tetris' | 'locked'. Renvoie le point lumineux de l'écran.
   function machine(ctx, ox, oy, s, t, kind, fixed, seed) {
     const b = blocks(ctx, ox, oy, s);
-    const neon = { snake: '#39ff88', tetris: '#3ee6ff', locked: '#ff3df2' }[kind] || '#ff3df2';
+    const neon = {
+      snake: '#39ff88', tetris: '#3ee6ff', pizzeria: '#ff8a00', memoire: '#b45cff',
+      soleil: '#ffe066', wagonnet: '#ff6b3d', locked: '#ff3df2',
+    }[kind] || '#ff3df2';
     const r = rng(seed + Math.floor(t / 90));
     b('rgba(0,0,0,.35)', 1, 15, 14, 1.5);
     b('#2b1640', 2, -8, 12, 24); b('#1c0e2b', 12, -8, 2, 24); b('#3d2259', 2, -8, 1, 24);
@@ -208,6 +229,14 @@
       b('#39ff88', 5, 3, 4, 1); b('#39ff88', 8, 0, 1, 3); b('#39ff88', 8, 0, 3, 1); b('#ffd43b', 6, -1, 1, 1);
     } else if (fixed && kind === 'tetris') {
       b('#ffd43b', 5, 3, 2, 1); b('#3ee6ff', 7, 3, 3, 1); b('#ff3df2', 9, 2, 1, 1); b('#39ff88', 6, 0, 2, 2); b('#ff8a00', 10, 3, 1, 1);
+    } else if (fixed && kind === 'pizzeria') {
+      b('#e0a050', 5, -2, 6, 6); b('#ffd43b', 6, -1, 4, 4); b('#d63c3c', 6.5, -0.5, 1, 1); b('#d63c3c', 8.5, 1, 1, 1); b('#d63c3c', 7, 2, 1, 1);
+    } else if (fixed && kind === 'memoire') {
+      b('#b45cff', 5, -2, 2, 3); b('#fff', 8, -2, 2, 3); b('#fff', 5, 2, 2, 3); b('#b45cff', 8, 2, 2, 3); b('#ffd43b', 10.5, 0, 1, 1);
+    } else if (fixed && kind === 'soleil') {
+      b('#ffe066', 6, -1, 4, 4); b('#ff8a00', 7, 0, 2, 2); b('#ffe066', 7.5, -3, 1, 1); b('#ffe066', 7.5, 4, 1, 1); b('#ffe066', 4, 0.5, 1, 1); b('#ffe066', 11, 0.5, 1, 1);
+    } else if (fixed && kind === 'wagonnet') {
+      b('#9aa0a8', 4, 3, 8, 1); b('#6b4a2b', 5, 0, 6, 3); b('#333', 5.5, 3, 1.5, 1.5); b('#333', 9, 3, 1.5, 1.5); b('#ffd43b', 7, -1, 2, 1);
     } else {
       for (let i = 0; i < 14; i++) b(r() < 0.15 ? '#a64dff' : r() < 0.5 ? '#666' : '#222', 4 + Math.floor(r() * 8), -3 + Math.floor(r() * 8));
     }
@@ -239,11 +268,86 @@
     b('#5e3f22', 3, 2, 10, 1); b('#5e3f22', 3, 4, 7, 1);
   }
 
-  function poster(ctx, ox, oy, s, t) {
+  function poster(ctx, ox, oy, s, t, color) {
+    const c = color || '#ff3df2';
     const b = blocks(ctx, ox, oy, s);
-    b('#ff3df2', 2, 1, 12, 13); b('#1b1028', 3, 2, 10, 11);
+    b(c, 2, 1, 12, 13); b('#1b1028', 3, 2, 10, 11);
     b('#ffd43b', 4, 3, 8, 2); b('#39ff88', 4, 7, 6, 1); b('#39ff88', 4, 9, 7, 1); b('#3ee6ff', 6, 11, 4, 1);
-    return [[ox + 8 * s, oy + 7 * s, '#ff3df2', 0.8]];
+    return [[ox + 8 * s, oy + 7 * s, c, 0.8]];
+  }
+
+  // Les korrigans Elisa (bonnet rouge, lanterne) et Ingrid (bonnet vert, tresses).
+  function korrigan(ctx, ox, oy, s, t, who) {
+    const elisa = who === 'elisa';
+    const HOOD = elisa ? '#d63c3c' : '#3fa83a', HOOD_D = elisa ? '#9c2424' : '#2a7a27';
+    const TUNIC = elisa ? '#7a3a8c' : '#d08a2a', EYE = elisa ? '#ffef8a' : '#b6ff8a';
+    const hop = Math.max(0, Math.sin(t / 160 + (elisa ? 0 : 2))) * 1.2;
+    const sway = Math.sin(t / 300 + (elisa ? 1 : 0)) * 0.6;
+    const b = blocks(ctx, ox, oy - hop * s, s);
+    blocks(ctx, ox, oy, s)('rgba(0,0,0,.3)', 4.5, 14.5, 7, 1.2);
+    b('#4a2a12', 6, 13, 1.6, 2); b('#4a2a12', 8.4, 13, 1.6, 2);
+    b(TUNIC, 5, 9, 6, 4.5); b('rgba(0,0,0,.2)', 10, 9, 1, 4.5);
+    b('#f2c79a', 5.5, 5, 5, 4.2);
+    b('#ff9e9e', 5.8, 7.6, 1, 0.7); b('#ff9e9e', 9.2, 7.6, 1, 0.7);
+    b('#1a1a1a', 6.4, 6, 1, 1.4); b('#1a1a1a', 8.6, 6, 1, 1.4);
+    b('#fff', 6.4, 6, 0.5, 0.5); b('#fff', 8.6, 6, 0.5, 0.5);
+    b(HOOD, 4.5, 3.6, 7, 2.2); b(HOOD_D, 4.5, 5.2, 1, 3); b(HOOD_D, 10.5, 5.2, 1, 3);
+    b(HOOD, 5.5 + sway * 0.3, 1.6, 5, 2.2); b(HOOD, 6.5 + sway * 0.6, -0.4, 3, 2.2); b(HOOD, 7.6 + sway, -2, 1.6, 1.8);
+    b('#ffd43b', 8 + sway, -2.6, 1, 1);
+    const glows = [[ox + 8.5 * s + sway * s, oy - 2.1 * s - hop * s, EYE, 0.35]];
+    if (elisa) {
+      b('#6b4a2b', 11, 9, 0.6, 2); b('#ffd43b', 10.6, 10.8, 1.6, 1.8);
+      glows.push([ox + 11.4 * s, oy + 11.7 * s - hop * s, '#ffd43b', 0.8]);
+    } else {
+      b('#c8742a', 4.2, 7, 1, 3.5); b('#c8742a', 10.8, 7, 1, 3.5);
+      b('#c8742a', 6.8, 8.4, 0.5, 0.5); b('#c8742a', 8.8, 8.4, 0.5, 0.5);
+    }
+    return glows;
+  }
+
+  // Icône d'objet (16 unités), utilisée par le boss et le menu.
+  function itemIcon(ctx, id, ox, oy, s) {
+    const b = blocks(ctx, ox, oy, s);
+    switch (id) {
+      case 'rallonge':
+        b('#b8901a', 3, 4, 10, 8); b('#ffd43b', 4, 5, 8, 6); b('#b8901a', 6, 7, 4, 2);
+        b('#9aa0a8', 12, 6, 3, 4); b('#e8e8e8', 15, 6.5, 1, 1); b('#e8e8e8', 15, 8.5, 1, 1);
+        break;
+      case 'pizza':
+        for (let i = 0; i < 10; i++) b('#ffd43b', 3 + i * 0.5, 3 + i, 10 - i, 1);
+        b('#e0a050', 3, 2, 10, 1.5); b('#d63c3c', 6, 5, 1.5, 1.5); b('#d63c3c', 9, 4.5, 1.5, 1.5); b('#d63c3c', 7.5, 8, 1.5, 1.5);
+        b('#ff8a00', 11, 10, 2, 3); b('#ffd43b', 11.5, 11, 1, 2);
+        break;
+      case 'sablier':
+        b('#6b4a2b', 3, 1, 10, 2); b('#6b4a2b', 3, 13, 10, 2);
+        b('#bfe9ff', 4, 3, 8, 3); b('#bfe9ff', 6, 6, 4, 4); b('#bfe9ff', 4, 10, 8, 3);
+        b('#fff6dc', 5, 3.5, 6, 2); b('#fff6dc', 7.5, 6, 1, 4); b('#fff6dc', 5, 11, 6, 2);
+        break;
+      case 'brique':
+        b('#7a2a1d', 1, 4, 14, 9); b('#c8553d', 2, 5, 12, 7); b('#ee9a85', 2, 5, 12, 1);
+        b('#7a2a1d', 7.5, 5, 1, 3.5); b('#7a2a1d', 2, 8.5, 12, 0.8); b('#7a2a1d', 4.5, 9.3, 1, 2.7); b('#7a2a1d', 10.5, 9.3, 1, 2.7);
+        break;
+      case 'lunettes':
+        b('#111', 1, 6, 6, 4); b('#111', 9, 6, 6, 4); b('#111', 7, 6.5, 2, 1);
+        b('#3a5fd9', 2, 7, 4, 2); b('#3a5fd9', 10, 7, 4, 2); b('#fff', 2.5, 7.2, 1, 0.8); b('#fff', 10.5, 7.2, 1, 0.8);
+        break;
+      case 'lanterne':
+        b('#6b4a2b', 7, 1, 2, 2); b('#6b4a2b', 4, 3, 8, 2); b('#6b4a2b', 4, 13, 8, 2);
+        b('#ffd43b', 5, 5, 6, 8); b('#fff6a0', 6.5, 6.5, 3, 5); b('#6b4a2b', 4, 5, 1, 8); b('#6b4a2b', 11, 5, 1, 8);
+        break;
+      default: break;
+    }
+  }
+
+  // Glitchon : petit bug violet (ou doré) qui sort des trous dans le combat final.
+  function glitchon(ctx, ox, oy, s, t, gold) {
+    const b = blocks(ctx, ox, oy, s);
+    const body = gold ? '#ffd43b' : '#8a3cff', dark = gold ? '#b8901a' : '#5a1fb0';
+    const wig = Math.sin(t / 90) > 0 ? 0.5 : 0;
+    b(dark, 5 + wig, 0, 1, 3); b(dark, 10 - wig, 0, 1, 3); b('#39ff88', 4.5 + wig, -1, 2, 1.5); b('#39ff88', 9.5 - wig, -1, 2, 1.5);
+    b(body, 3, 3, 10, 9); b(dark, 3, 11, 10, 1); b('rgba(255,255,255,.25)', 4, 4, 3, 1);
+    b('#fff', 5, 5, 2.5, 3); b('#fff', 8.5, 5, 2.5, 3); b('#111', 6, 6, 1.2, 1.5); b('#111', 9.5, 6, 1.2, 1.5);
+    b('#111', 6.5, 9.5, 3, 0.8); b(dark, 4, 12, 1.5, 2); b(dark, 10.5, 12, 1.5, 2);
   }
 
   // Visage du Glitch, pour l'écran géant de l'atelier.
@@ -261,5 +365,5 @@
     return [[ox + 19 * s, oy + 4.5 * s, '#a64dff', 1.6], [ox + 29 * s, oy + 4.5 * s, '#a64dff', 1.6]];
   }
 
-  G.sprites = { T, tiles, player, owl, dog, machine, cassette, sign, poster, glitchFace, blocks, rng };
+  G.sprites = { T, tiles, player, owl, dog, korrigan, machine, cassette, sign, poster, glitchFace, itemIcon, glitchon, blocks, rng };
 })(window.Game);

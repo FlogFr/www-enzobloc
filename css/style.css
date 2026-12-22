@@ -62,6 +62,9 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   animation: flicker 4s infinite;
 }
 .subtitle { margin: 0 0 10px; font-family: var(--read); font-size: 24px; color: var(--muted); }
+.save-info { margin: -6px 0 0; font-family: var(--read); font-size: 19px; color: var(--green); }
+a.pix-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.pix-btn.book { background: #2a4a8f; box-shadow: inset -4px -4px 0 #1b2f5a, inset 4px 4px 0 #5b7ac4, 0 0 0 3px #000; font-size: 11px; }
 .hint { margin: 8px 0 0; font-family: var(--read); font-size: 18px; color: var(--muted); opacity: .8; }
 
 @keyframes flicker {
@@ -210,6 +213,9 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 #card-body .big { display: block; font-family: var(--pix); font-size: 18px; margin: 10px 0; color: var(--green); }
 #card-body .xp { color: var(--green); }
 #card-body .lvl { color: var(--gold); font-family: var(--pix); font-size: 12px; display: block; margin-top: 10px; animation: flicker 1.5s infinite; }
+#card-body .funny { display: block; color: #ffb3e6; margin-bottom: 12px; font-size: 24px; }
+#card-body .item { display: block; font-family: var(--pix); font-size: 11px; line-height: 1.6; color: var(--gold); margin: 12px 0 4px; }
+#card-body .assist { display: block; color: var(--cyan); margin-top: 10px; }
 #card-body .stat { display: flex; justify-content: space-between; gap: 10px; text-align: left; border-bottom: 1px dashed #3d2c55; padding: 4px 0; }
 .card-buttons { display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .overlay.night .card-inner { background: transparent; box-shadow: none; }
